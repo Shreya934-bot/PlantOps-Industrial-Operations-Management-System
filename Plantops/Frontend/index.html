@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlantOps — Maintenance Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-shell" class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div class="brand-copy"><strong>PlantOps</strong><span>Maintenance Control</span></div>
+        <button class="mobile-close" id="mobileClose" aria-label="Close navigation">×</button>
+      </div>
+
+      <div class="plant-selector">
+        <span class="plant-dot"></span>
+        <div><b>Plant 01</b><small>Operations control</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-label">OPERATIONS</div>
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span><span>Operations Overview</span></button>
+        <button class="nav-item" data-page="incidents"><span class="nav-icon">!</span><span>Incidents</span><b class="nav-badge" id="incidentCount">0</b></button>
+        <button class="nav-item" data-page="work-orders"><span class="nav-icon">✓</span><span>Work Orders</span></button>
+        <button class="nav-item" data-page="technicians"><span class="nav-icon">◉</span><span>Technicians</span></button>
+        <div class="nav-label gap">MAINTENANCE</div>
+        <button class="nav-item" data-page="maintenance"><span class="nav-icon">⚒</span><span>Maintenance History</span></button>
+        <button class="nav-item" data-page="handovers"><span class="nav-icon">⇄</span><span>Shift Handover</span></button>
+        <div class="nav-label gap">MANAGEMENT</div>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span><span>Reports & Analytics</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="system-state"><span class="live-dot"></span><div><b>System online</b><small>API + database connected</small></div></div>
+        <div class="profile">
+            <div class="avatar">SV</div>
+            <div>
+                <b>Shreya Verma</b>
+                <small>Developed by Shreya Verma</small>
+            </div>
+        </div>
+
+        <div class="internship-credit">
+            Built during internship at<br>
+            <b>Talking Crooks IT Pvt. Ltd.</b>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+          <div><div class="breadcrumb" id="breadcrumb">Plant 01 / Operations</div><h1 id="pageTitle">Operations Overview</h1></div>
+        </div>
+        <div class="top-right">
+          <div class="sync"><span class="live-dot"></span><span>Live</span><small id="lastSync">—</small></div>
+          <button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button>
+          <button class="icon-btn notification" title="Notifications">♧<i></i></button>
+          <div class="clock" id="clock">—</div>
+        </div>
+      </header>
+      <div id="connectionBanner" class="connection-banner hidden"></div>
+
+      <section id="content" class="content"></section>
+
+      <footer class="app-footer">
+          <span>PlantOps © 2026</span>
+          <span class="footer-separator">•</span>
+          <span>Developed by <b>Shreya Verma</b></span>
+          <span class="footer-separator">•</span>
+          <span>Built during internship at Talking Crooks IT Pvt. Ltd.</span>
+      </footer>
+      <section id="content" class="content"></section>
+      </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>
